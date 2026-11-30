@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-kotlin-android",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "android.device_policy",
+  "capability_id": "android.kotlin.device_policy",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
