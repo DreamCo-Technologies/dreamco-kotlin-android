@@ -23,20 +23,21 @@ object BuddyEnvelopeSigner {
     fun canonicalPayload(envelope: BuddyEnvelope): ByteArray {
         val inputParts = envelope.inputs.toSortedMap().map { entry -> escape(entry.key) + ":" + escape(entry.value) }
         val fields = listOf(
-            "\"schema\":" + escape(envelope.schema),
-            "\"taskId\":" + escape(envelope.taskId),
-            "\"targetRepository\":" + escape(envelope.targetRepository),
+            "\"inputs\":{" + inputParts.joinToString(",") + "}",
+            "\"issued_at\":" + escape(envelope.issuedAt),
             "\"objective\":" + escape(envelope.objective),
-            "\"issuedAt\":" + escape(envelope.issuedAt),
-            "\"inputs\":{" + inputParts.joinToString(",") + "}"
+            "\"schema\":" + escape(envelope.schema),
+            "\"target_repository\":" + escape(envelope.targetRepository),
+            "\"task_id\":" + escape(envelope.taskId)
         )
         return ("{" + fields.joinToString(",") + "}").toByteArray(StandardCharsets.UTF_8)
     }
+
     fun sign(envelope: BuddyEnvelope, key: ByteArray): String {
         require(key.isNotEmpty()) { "HMAC key is required" }
         val mac = Mac.getInstance("HmacSHA256")
         mac.init(SecretKeySpec(key, "HmacSHA256"))
-        return mac.doFinal(canonicalPayload(envelope)).joinToString("") { "%02x".format(it) }
+        return mac.doFinal(canonicalPayload(envelope)).joinToString("") { "%02x".format(it.toInt() and 0xff) }
     }
     fun verify(envelope: BuddyEnvelope, key: ByteArray, expectedRepository: String): Boolean {
         if (key.isEmpty() || envelope.schema != "dreamco.buddy_envelope.v1" || envelope.targetRepository != expectedRepository || envelope.taskId.isBlank() || envelope.objective.isBlank() || envelope.objective.length > 8000) return false

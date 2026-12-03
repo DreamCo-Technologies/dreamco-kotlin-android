@@ -7,6 +7,7 @@ class BuddyClientCoreTest {
     @Test fun envelopeIsSignedAndRepositoryBound() {
         val envelope = BuddyEnvelope(taskId="t1", targetRepository="DreamCo-Technologies/dreamco-kotlin-android", objective="preflight", issuedAt="2026-12-03T00:00:00Z")
         val signed = envelope.copy(signatureHex=BuddyEnvelopeSigner.sign(envelope, "test-key".toByteArray()))
+        assertEquals("95b06f6edade68fc2eea73ab2dc09b2b765b302f43fb4ac067f40a91d56c471c", signed.signatureHex)
         assertTrue(BuddyEnvelopeSigner.verify(signed, "test-key".toByteArray(), "DreamCo-Technologies/dreamco-kotlin-android"))
         assertFalse(BuddyEnvelopeSigner.verify(signed, "wrong".toByteArray(), "DreamCo-Technologies/dreamco-kotlin-android"))
     }
