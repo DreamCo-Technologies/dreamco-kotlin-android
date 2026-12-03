@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/main/kotlin/com/dreamco/android/DevicePolicy.kt",
   "capability_ids": [
-    "android.kotlin.device_policy"
+    "dreamco.kotlin_android"
   ],
   "planned_scope": "Android applications; Kotlin; Jetpack Compose; mobile automation.",
   "implemented_capabilities": [

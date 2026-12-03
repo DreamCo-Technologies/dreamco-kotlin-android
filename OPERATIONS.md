@@ -20,3 +20,8 @@ gradle test.
 2. Domain owner reviews safety assumptions and API compatibility.
 3. A tagged version is created only after review.
 4. The central Dreamcobots registry is updated to the reviewed commit SHA.
+
+
+## Buddy capability manifest
+
+`.dreamco/capability.json` declares the local Android workload-admission policy. The current implementation evaluates supplied API, battery, and thermal values; it does not start background work or directly control device hardware.
