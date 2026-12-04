@@ -1,0 +1,54 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-kotlin-android",
+  "name": "dreamco-kotlin-android",
+  "capability_id": "dreamco.kotlin_android",
+  "domain": "android_platform",
+  "summary": "Kotlin Android workload admission policy that checks platform API compatibility, battery safety, and thermal state before allowing work.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/main/kotlin/com/dreamco/android/DevicePolicy.kt"
+    ],
+    "supported_operations": [
+      "android_api_compatibility_policy",
+      "battery_and_thermal_launch_gate"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.kotlin_android",
+      "description": "Android API compatibility policy; Battery and thermal launch gate",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/main/kotlin/com/dreamco/android/DevicePolicy.kt",
+        "src/test/kotlin/com/dreamco/android/DevicePolicyTest.kt"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "src/test/kotlin/com/dreamco/android/DevicePolicyTest.kt"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local Kotlin policy code and unit tests are present in the implementation PR. The module evaluates supplied device snapshots only; it does not launch background work, access hardware directly, or provide a central Buddy execution adapter. Runtime integration remains pending."
+}
