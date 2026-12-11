@@ -5,9 +5,9 @@
   "name": "dreamco-kotlin-android",
   "capability_id": "dreamco.kotlin_android",
   "domain": "android_platform",
-  "summary": "Kotlin and Android application/runtime capabilities.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Kotlin BuddyEnvelope HMAC-SHA256 signing/verification with key, repository, payload and timestamp bounds, plus Android resource preflight and thermal/battery/power-save launch policy.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,22 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "com.dreamco.buddy.BuddyEnvelopeSigner.verify",
+      "com.dreamco.buddy.preflightAndroid",
+      "com.dreamco.android.evaluateDevicePolicy"
+    ],
+    "supported_operations": [
+      "buddy_envelope_hmac_signing_and_verification",
+      "android_model_resource_preflight",
+      "battery_thermal_and_power_save_policy"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.kotlin_android",
-      "description": "Kotlin and Android application/runtime capabilities.",
-      "status": "catalogued",
+      "description": "Kotlin/JVM Buddy client contract, approval-only model preflight, and non-actuating Android device launch policy.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +48,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "Kotlin/JVM contract and pure device policy are implemented. Runtime verification remains false. No Android hardware APIs, model installation, inference, network dispatch, or application deployment are enabled; device snapshots must be supplied by a separately reviewed Android adapter."
 }
