@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-kotlin-android",
+  "capability_domain": "Kotlin/JVM BuddyEnvelope cryptographic contract, Android resource preflight, battery/thermal/power-save device policy.",
+  "implementation_language": "kotlin",
+  "version": "0.2.0",
+  "status": "implemented_unverified",
+  "readiness": "review_pending",
+  "entrypoints": [
+    "com.dreamco.buddy.BuddyEnvelopeSigner.verify",
+    "com.dreamco.buddy.preflightAndroid",
+    "com.dreamco.android.evaluateDevicePolicy"
+  ],
+  "capability_ids": [
+    "dreamco.kotlin_android"
+  ],
+  "implemented_capabilities": [
+    "BuddyEnvelope HMAC-SHA256 signing and verification",
+    "Bounded Android model resource preflight",
+    "Verified device snapshot requirement",
+    "Battery, thermal and power-save launch policy",
+    "ALLOW/DEFER/BLOCK decisions without starting execution"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; no autonomous device, cloud deployment, or production writes",
+    "adapter_available": false
+  },
+  "validation": {
+    "build_system": "Gradle/Kotlin JVM",
+    "test_runner": "Gradle test",
+    "unit_tests": "defined; exact-head CI verification required",
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing exact-head CI",
+      "domain owner review",
+      "independent device verification",
+      "approved immutable commit SHA",
+      "sandbox execution receipt"
+    ]
+  }
+}
